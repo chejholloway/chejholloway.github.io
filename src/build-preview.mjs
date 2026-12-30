@@ -1,0 +1,10 @@
+import fs from 'fs';
+const S='C:/Users/cheho/Downloads/Projects/chejholloway-classic/',r=f=>fs.readFileSync(S+f,'utf8');
+const mime={webp:'image/webp',jpg:'image/jpeg',woff2:'font/woff2'};
+const b=f=>`data:${mime[f.split('.').pop()]};base64,`+fs.readFileSync(S+f).toString('base64');
+let h=r('index.html');
+h=h.replace(/<link rel="stylesheet" href="([^"]+)">/g,(_,f)=>'<style>'+r(f).replace(/url\((fonts\/[^)]+)\)/g,(_,u)=>`url(${b(u)})`)+'</style>');
+h=h.replace(/<script src="([^"]+)"><\/script>/g,(_,f)=>'<script>'+r(f).replace(/<\/script/gi,'<\\/script')+'</script>');
+h=h.replace(/src="(art\/[^"]+)"/g,(_,f)=>`src="${b(f)}"`);
+fs.writeFileSync('C:/Users/cheho/Downloads/Projects/Classic preview.html',h);
+console.log(Math.round(h.length/1024)+' KB');

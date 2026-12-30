@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Che' J. Holloway, Principal Frontend Engineer</title>
+<meta name="description" content="I love making pretty things on screens (that work, FOR EVERYONE). Principal Frontend Engineer and maker of tatami-a11y.">
+<!-- What shows when the site is shared. These need the full address, so change them if the site moves. -->
+<link rel="canonical" href="https://chejholloway.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://chejholloway.github.io/">
+<meta property="og:title" content="Che' J. Holloway, Principal Frontend Engineer">
+<meta property="og:description" content="I love making pretty things on screens (that work, FOR EVERYONE).">
+<meta property="og:image" content="https://chejholloway.github.io/art/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Che' J. Holloway, Principal Frontend Engineer, next to a black and white portrait of Che' smiling in glasses, a knit cap and a plaid shirt.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#7a0f0f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='%237a0f0f' stroke='%23d9b974' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="kanpai.css">
+<link rel="stylesheet" href="style.css">
+<script>(function(r){r.classList.add('js');var t;try{t=localStorage.getItem('lights')}catch(e){}if(t?t==='off':matchMedia('(prefers-color-scheme: dark)').matches)r.classList.add('dark')})(document.documentElement)</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the pages</a>
+
+<header class="cover" id="cover">
+  <nav aria-label="Main">
+    <a href="#work">Work</a>
+    <a href="#bubbling">Bubbling</a>
+    <a href="#experience">Experience</a>
+    <a href="#hello">Say hello</a>
+    <button type="button" id="lights" class="needs-js" aria-pressed="false">Lights off</button>
+    <button type="button" id="motion" class="needs-js" aria-pressed="false">Stop motion</button>
+  </nav>
+  <h1><span class="sr">Che' J. Holloway</span><span class="first" aria-hidden="true">Che&rsquo; J.<sup>*</sup></span><span class="mast" id="mast" aria-hidden="true">Holloway</span></h1>
+  <img class="man" id="man" src="art/cover.webp" width="1200" height="1402" alt="Black and white portrait of Che', with a big smile, in glasses, a knit cap and a plaid shirt.">
+  <div class="lines">
+    <div>
+      <p class="job">Principal Frontend Engineer</p>
+      <a href="#ways">Four ways to press a button</a>
+      <a href="#kanpai">Break a sake cup. It comes back better</a>
+    </div>
+    <div>
+      <a href="#bubbling">Two books, a comic strip and a paper, still bubbling</a>
+      <a href="#art">The portraits</a>
+      <p class="say">*Say "Chay." I don't really mind "Shay" either.</p>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+<section class="type" aria-labelledby="ty-h">
+  <h2 class="sr" id="ty-h">I love making pretty things on screens (that work, FOR EVERYONE).</h2>
+  <div class="machine" id="machine" aria-hidden="true">
+    <div class="sheet" id="sheet"><p id="typed">I love making pretty things on screens (that work, FOR EVERYONE).</p></div>
+    <div class="platen"></div>
+    <div class="keys" id="keys"><span data-k="c">C</span><span data-k="h">h</span><span data-k="e">e</span><span data-k="'">&rsquo;</span><i id="ring"></i></div>
+  </div>
+  <div class="scrub needs-js">
+    <label for="frame">Drag to type</label>
+    <input type="range" id="frame" min="0" max="100" value="100">
+    <button type="button" class="btn" id="replay">Type it again</button>
+  </div>
+</section>
+
+<section class="profile" aria-labelledby="pr-h">
+  <figure class="plate"><img src="art/che.jpg" width="1116" height="1300" loading="lazy" alt="Che' grinning at the camera, in glasses, a black knit cap with a brim and a gray V-neck."></figure>
+  <div class="data">
+    <h2 id="pr-h">Renaissance man</h2>
+    <dl>
+      <div><dt>Name</dt><dd>Che' J. Holloway</dd></div>
+      <div><dt>Occupation</dt><dd>Principal Frontend Engineer</dd></div>
+      <div><dt>School</dt><dd>Stanford. Economics, football, rugby, and lots of Spanish and art classes</dd></div>
+      <div><dt>Languages</dt><dd><span lang="es">&iquest;Espa&ntilde;ol?</span> I'll understand you. You'll get Spanglish back. <span lang="pt-BR">Tudo bem?</span> My Brazilian Portuguese isn't too bad either.</dd></div>
+      <div><dt>Loves</dt><dd>Pretty things on screens that work for everyone</dd></div>
+      <div><dt>Can't stand</dt><dd>Janky transitions</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="ways" id="ways" aria-labelledby="ways-h">
+  <div class="ways-copy">
+    <h2 id="ways-h">Same button. Four ways to press it</h2>
+    <div class="tabs" id="waysTabs" aria-label="Ways to use the button">
+      <button type="button" role="tab" id="w1" aria-controls="p1">Mouse</button>
+      <button type="button" role="tab" id="w2" aria-controls="p2">Keyboard</button>
+      <button type="button" role="tab" id="w3" aria-controls="p3">Screen reader</button>
+      <button type="button" role="tab" id="w4" aria-controls="p4">Zoomed in</button>
+      <i class="mark" id="mark" aria-hidden="true"></i>
+    </div>
+    <p class="quote">Accessibility is a pillar, not an afterthought. I was raised to help those in need, especially if you can.</p>
+  </div>
+  <div class="ways-stage">
+    <div id="p1" class="way" tabindex="0"><div class="demo d1" aria-hidden="true"><span class="fake">Save my seat</span><svg class="cursor" viewBox="0 0 24 32"><path d="M2 1v25l6-6 4 10 5-2-4-10h9z" fill="#fff" stroke="#141112" stroke-width="1.6" stroke-linejoin="round"/></svg></div><p>Point and click.</p></div>
+    <div id="p2" class="way" tabindex="0"><div class="demo d2" aria-hidden="true"><span class="fake">Save my seat</span><span class="kbd">Enter</span></div><p>Tab to it, then press Enter. You have to be able to see where you are.</p></div>
+    <div id="p3" class="way" tabindex="0"><div class="demo d3" aria-hidden="true"><span class="fake">Save my seat</span><span class="bubble">Save my seat, button</span></div><p>It says its name and what it is.</p></div>
+    <div id="p4" class="way" tabindex="0"><div class="demo d4" aria-hidden="true"><span class="fake">Save my seat</span></div><p>Blown up large, with nothing cut off.</p></div>
+  </div>
+</section>
+
+<section class="tatami" id="work" aria-labelledby="tatami-h">
+  <h2 id="tatami-h">tatami-a11y</h2>
+  <div class="intro">
+  <img class="mat" src="art/tatami.webp" width="640" height="353" loading="lazy" alt="The tatami-a11y logo: a straw mat with a small smiling face.">
+  <div class="cols">
+    <p class="drop">My open source accessibility library. The tabs on the last page run on it, and so do these mats. They're five jobs that usually get rebuilt for every component.</p>
+    <p>It has 16 components, 814 automated tests and no runtime dependencies. Everything zips down to 15.2 KB. Automated checks are clean. Manual screen reader testing isn't finished yet.</p>
+  </div>
+  </div>
+  <div class="floor">
+    <ul class="mats" id="mats" aria-label="Accessibility jobs" aria-describedby="mats-help">
+      <li>Announce changes</li>
+      <li>Put focus back</li>
+      <li>Keep focus inside a dialog</li>
+      <li>Respect reduced motion</li>
+      <li>Move by arrow key</li>
+    </ul>
+    <div class="aside">
+      <p id="mats-help">Pick a mat with the arrow keys and move it with Ctrl and an arrow. You can also drag one, or use the buttons.</p>
+      <div class="row needs-js"><button type="button" class="btn" id="up">Move mat up</button><button type="button" class="btn" id="down">Move mat down</button></div>
+      <p class="heard needs-js"><strong>Sent to screen readers</strong><span id="heard" aria-hidden="true">Nothing yet. Move a mat.</span></p>
+      <p class="links"><a href="https://github.com/chejholloway/tatami-a11y">Read the tatami-a11y code</a> <a href="https://www.npmjs.com/package/tatami-a11y">See tatami-a11y on npm</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="kanpai-sec" id="kanpai" aria-labelledby="kt-h">
+  <svg class="glasses" id="glasses" viewBox="0 0 520 400" aria-hidden="true">
+    <defs>
+      <linearGradient id="red" x1="0" x2="1"><stop offset="0" stop-color="#5a0808"/><stop offset=".3" stop-color="#b32626"/><stop offset=".55" stop-color="#8c1515"/><stop offset="1" stop-color="#3f0505"/></linearGradient>
+      <linearGradient id="blk" x1="0" x2="1"><stop offset="0" stop-color="#0b0909"/><stop offset=".3" stop-color="#4a4342"/><stop offset=".55" stop-color="#1d1919"/><stop offset="1" stop-color="#050404"/></linearGradient>
+      <linearGradient id="por" x1="0" x2="1"><stop offset="0" stop-color="#cfc8bd"/><stop offset=".35" stop-color="#fff"/><stop offset=".7" stop-color="#f1ece3"/><stop offset="1" stop-color="#b9b0a2"/></linearGradient>
+      <linearGradient id="gld" x1="0" x2="1"><stop offset="0" stop-color="#8a6a2c"/><stop offset=".35" stop-color="#fbe7ae"/><stop offset="1" stop-color="#9d7a36"/></linearGradient>
+      <clipPath id="sil"><path d="M0 26a95 26 0 0 1 190 0c0 74-26 130-62 130v12a8 8 0 0 1-8 8H70a8 8 0 0 1-8-8v-12C26 156 0 100 0 26z"/></clipPath>
+      <g id="cup">
+        <path d="M64 150h62v18a7 7 0 0 1-7 7H71a7 7 0 0 1-7-7z"/>
+        <path d="M0 26c0 74 26 130 62 130h66c36 0 62-56 62-130z"/>
+        <path d="M66 157h58" stroke="url(#gld)" stroke-width="2.5"/>
+        <ellipse cx="95" cy="26" rx="95" ry="26" fill="url(#gld)"/>
+        <ellipse cx="95" cy="27" rx="91" ry="23.500" fill="#2a0d0b"/>
+        <ellipse cx="95" cy="31" rx="82" ry="17" fill="#f3e4b4"/>
+        <path d="M36 27q22-9 48-10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+        <path d="M30 70c4 34 14 58 28 72" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".28"/>
+      </g>
+    </defs>
+    <ellipse cx="260" cy="346" rx="252" ry="20" fill="#000" opacity=".16"/>
+    <g class="bottle">
+      <path d="M236 26h48l-6 62c-3 26 46 46 46 112v112a26 26 0 0 1-26 26h-76a26 26 0 0 1-26-26V200c0-66 49-86 46-112z" fill="url(#por)"/>
+      <ellipse cx="260" cy="26" rx="26" ry="7" fill="#2a2321"/>
+      <path d="M241 96h38" stroke="url(#gld)" stroke-width="4"/>
+      <text x="260" y="180" text-anchor="middle" fill="#8c1515">&#37202;</text>
+    </g>
+    <g class="mugL"><g transform="translate(14 170)"><use href="#cup" class="whole" fill="url(#red)"/><g class="seams" clip-path="url(#sil)"></g></g></g>
+    <g class="mugR"><g transform="translate(316 170)"><use href="#cup" class="whole" fill="url(#blk)"/><g class="seams" clip-path="url(#sil)"></g></g></g>
+    <g class="drops" fill="#fff8e2"><circle cx="260" cy="180" r="6"/><circle cx="260" cy="180" r="4"/><circle cx="260" cy="180" r="8"/><circle cx="260" cy="180" r="3"/><circle cx="260" cy="180" r="6"/><circle cx="260" cy="180" r="4"/></g>
+  </svg>
+  <div class="copy">
+    <h2 id="kt-h">kanpai-toast</h2>
+    <p>Small pop-up messages you can hear, reach and close without a mouse. Kanpai is what you say in Japan when the cups go up.</p>
+    <div class="row needs-js"><button type="button" class="btn" id="cheers">Say cheers</button><button type="button" class="btn" id="broke">Break a cup</button></div>
+    <p>Cheers waits its turn in a screen reader. A broken cup interrupts. Press Alt and T to jump to a message, and Escape to close it. The timer waits while you're on it.</p>
+    <p class="links"><a href="https://github.com/chejholloway/kanpai-toast">Read the kanpai-toast code</a></p>
+  </div>
+</section>
+
+<section class="guard" id="guard" aria-labelledby="rg-h">
+  <div class="copy">
+    <h2 id="rg-h">result-guard</h2>
+    <p class="drop">In JavaScript, a function can fail without telling you it might. result-guard hands the failure back as a value, and its lint rules complain if you ignore it.</p>
+    <div class="row needs-js"><button type="button" class="btn" id="throw">Throw an error</button><button type="button" class="btn toggle" id="guardOn" aria-pressed="false">Use guard()</button></div>
+    <p class="verdict needs-js" id="verdict" role="status"></p>
+    <p class="links"><a href="https://github.com/chejholloway/result-guard">Read the result-guard code</a></p>
+  </div>
+  <svg class="fall" viewBox="0 0 560 520" aria-hidden="true">
+    <path d="M0 160h270" stroke="currentColor" stroke-width="5"/>
+    <text x="0" y="198" id="fnname">charge()</text>
+    <path d="M0 510h560" stroke="currentColor" stroke-width="2"/>
+    <g class="tray"><ellipse cx="410" cy="404" rx="132" ry="17" fill="url(#gld)"/><ellipse cx="410" cy="400" rx="120" ry="12" fill="#f6ead0"/><path d="M410 420v90" stroke="url(#gld)" stroke-width="7"/><path d="M362 510h96" stroke="url(#gld)" stroke-width="7" stroke-linecap="round"/></g>
+    <g id="bits"></g>
+    <g id="coupe">
+      <path d="M-56-112c0 40 26 56 56 56s56-16 56-56z" fill="#f3dc9c"/>
+      <path d="M-62-126c0 56 26 74 62 74s62-18 62-74" fill="#fff" fill-opacity=".28" stroke="currentColor" stroke-width="3"/>
+      <ellipse cy="-126" rx="62" ry="9" fill="#fff" fill-opacity=".35" stroke="currentColor" stroke-width="3"/>
+      <path d="M0-52V-4M-34 0c0-5 20-6 34-6s34 1 34 6z" fill="none" stroke="currentColor" stroke-width="3"/>
+      <text y="-78" text-anchor="middle">error</text>
+    </g>
+  </svg>
+</section>
+
+<section class="bubbling" id="bubbling" aria-labelledby="bb-h">
+  <canvas id="fizz" aria-hidden="true"></canvas>
+  <div class="bubhead"><h2 id="bb-h">Still bubbling</h2><button type="button" class="btn needs-js" id="cork">Pop the cork</button></div>
+  <ul class="menu" role="list">
+    <li><h3>Hoodickies Huntle</h3><p>A children's book. The manuscript is done.</p></li>
+    <li><h3>Flip the (Type)Script</h3><p>A book on TypeScript and individual personality. The manuscript is done.</p></li>
+    <li><h3>A comic strip</h3><p>I've written five scripts. I can't draw in this style, so I'm looking for an artist. <a href="https://www.linkedin.com/in/chejholloway">Draw it with me</a></p></li>
+    <li><h3>The Parity Protocol</h3><p>An economics paper about fairness in housing markets. It's finished and needs an endorser for arXiv. If you're seriously interested, <a href="mailto:chejholloway@protonmail.com?subject=The%20Parity%20Protocol">ask me for a copy</a></p></li>
+    <li><h3>Essays</h3><p>I'm getting them ready to send out for publication.</p></li>
+  </ul>
+</section>
+
+<section class="jobs" id="experience" aria-labelledby="ex-h">
+  <h2 id="ex-h">15+ years building interfaces</h2>
+  <div class="line" id="line">
+    <div class="track" aria-hidden="true"><i id="fill"></i></div>
+    <i id="rider" aria-hidden="true"></i>
+    <ol role="list">
+      <li class="r"><span class="yr"><time>2026</time></span><div class="card"><h3>tatami-a11y</h3><p>Built my open source accessibility library. 16 components, 814 automated tests and no runtime dependencies.</p></div></li>
+      <li><span class="yr"><time>2025</time></span><div class="card"><h3>Protegrity</h3><p>Built the front end of a GenAI chat platform, from empty repo to production in under eight weeks.</p></div></li>
+      <li class="r"><span class="yr"><time>2025</time></span><div class="card"><h3>RecallMasters</h3><p>Moved every Vue 2 component to Vue 3 with custom codemods. Cut duplicate components by more than 40%.</p></div></li>
+      <li><span class="yr"><time>2024</time></span><div class="card"><h3>Home Franchise Concepts</h3><p>Led a site redesign across a network of brands. Tested Astro against React and chose on the numbers.</p></div></li>
+      <li class="r"><span class="yr two">2023 to 2024</span><div class="card"><h3>OmBm Studios</h3><p>Four or more client projects at once. Designed the REST APIs behind two Stripe Connect payment flows.</p></div></li>
+      <li><span class="yr"><time>2022</time></span><div class="card"><h3>TrustWave</h3><p>Angular 9 to 13 on a security platform with zero downtime. Fixed 12+ keyboard and focus problems.</p></div></li>
+      <li class="r"><span class="yr"><time>2021</time></span><div class="card"><h3>First American Title</h3><p>Angular 8 to 12 on a platform behind billions in real estate transactions each year.</p></div></li>
+      <li><span class="yr"><time>2020</time></span><div class="card"><h3>Appnovation</h3><p>A CMS for the National Veterinarians Association, with Gatsby and TinaCMS.</p></div></li>
+      <li class="r"><span class="yr two">2019 to 2020</span><div class="card"><h3>Amazon Web Services</h3><p>The only frontend engineer on an internal security team.</p></div></li>
+      <li><span class="yr"><time>2018</time></span><div class="card"><h3>Jack Henry</h3><p>Moved the build from Grunt and Gulp to Webpack 4.</p></div></li>
+      <li class="r"><span class="yr"><time>2016</time></span><div class="card"><h3>Nike</h3><p>A custom CMS in AngularJS for global marketing campaigns.</p></div></li>
+      <li><span class="yr"><time>2015</time></span><div class="card"><h3>Tillster</h3><p>A single-page app for Pizza Hut Mexico, serving millions of users.</p></div></li>
+      <li class="r"><span class="yr"><time>2014</time></span><div class="card"><h3>Intuit</h3><p>The TurboTax Federal Deductions Guide, made responsive for millions of people at tax time.</p></div></li>
+      <li><span class="yr"><time>2014</time></span><div class="card"><h3>Nokia</h3><p>Full stack work on trapster.com, with Node.js and MongoDB.</p></div></li>
+      <li class="r"><span class="yr two">2008 to 2010</span><div class="card"><h3>Disney</h3><p>Flash developer, until Apple said no to Flash on its devices.</p></div></li>
+      <li><span class="yr"><time>2007</time></span><div class="card"><h3>Stickam</h3><p>Programmed video players in ActionScript 3.0 at Advanced Video Communications. It had just come out, and it was more like Java than the Flash I knew.</p></div></li>
+      <li class="r"><span class="yr two">2003 to 2007</span><div class="card"><h3>Self-taught</h3><p>I was a live-in manny. I took care of kids and taught myself to code.</p></div></li>
+      <li><span class="yr two">Around 2002</span><div class="card"><h3>TakeATicket</h3><p>nSeconds used alerts, and I thought they could work for any wait. I was a waiter at BJ's, so I started with booths: get the alert on your cell phone instead of a pager. My manager had me wait on the owners and told me to pitch them, so I did. They loved it. But they'd already paid for the pagers, and not everyone had a cell phone yet.</p></div></li>
+      <li class="r"><span class="yr two">2000 to 2001</span><div class="card"><h3>nSeconds</h3><p>My first job, right when the first dot-com crash hit.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="art" id="art" aria-labelledby="art-h">
+  <figure class="bleed" id="bleed"><div><img id="album" src="art/album-cover.jpg" width="1400" height="1026" loading="lazy" alt="Colin Kaepernick and Donald Trump in profile, back to back against black. Red and white flag stripes wrap Kaepernick's face and hair. Stripes cross Trump's hair and brow, and white stars on blue cover the lower half of his face."></div>
+  <figcaption>Colin Kaepernick and Donald Trump. I painted this for a friend's album cover, around the time of the kneeling protests.</figcaption></figure>
+  <div class="arthead"><h2 id="art-h">Digital portraits</h2><p>Don't ask me to draw much by hand anymore, unless that hand is holding a digital pen.</p></div>
+  <ul class="plates" role="list">
+    <li><figure><div><img src="art/einstein.jpg" width="300" height="353" loading="lazy" alt="Black and white portrait of Einstein, with wild gray hair, a thick mustache, and a shirt and tie."></div><figcaption>Einstein</figcaption></figure></li>
+    <li><figure><div><img src="art/christina-aguilera.jpg" width="300" height="327" loading="lazy" alt="Color portrait of Christina Aguilera, with blonde hair and red lipstick, glancing to one side against a dark background."></div><figcaption>Christina Aguilera</figcaption></figure></li>
+    <li><figure><div><img src="art/ali.jpg" width="250" height="312" loading="lazy" alt="Black and white portrait of Ali, with a hard stare. The eyes and mouth are finished and the hair is still a pale sketch."></div><figcaption>Ali, not finished yet</figcaption></figure></li>
+  </ul>
+  <div class="easel">
+    <div class="copy">
+      <h3>Before code, charcoal</h3>
+      <p>Portraits and comic books came first.</p>
+      <p id="draw-help" class="needs-js">The paper is yours. Draw with a mouse or a finger, or select it and use the arrow keys.</p>
+      <div class="row needs-js"><button type="button" class="btn" id="wipe">Get a clean sheet</button></div>
+    </div>
+    <canvas id="paper" class="needs-js" width="1200" height="800" tabindex="0" role="application" aria-label="Drawing paper" aria-describedby="draw-help"></canvas>
+  </div>
+</section>
+</main>
+
+<footer class="hello" id="hello">
+  <h2>Say hello</h2>
+  <p class="links"><a href="mailto:chejholloway@protonmail.com">chejholloway@protonmail.com</a> <a href="https://www.linkedin.com/in/chejholloway">Message me on LinkedIn</a> <a href="https://github.com/chejholloway">See my GitHub</a></p>
+  <p class="thanks">Cardinal red for Stanford, where I played football and rugby and studied economics.</p>
+  <span class="sign" aria-hidden="true">Che&rsquo;</span>
+</footer>
+
+<i id="flyer" aria-hidden="true" hidden></i>
+<script src="js/packages.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>
