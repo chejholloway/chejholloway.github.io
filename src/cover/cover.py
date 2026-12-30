@@ -1,16 +1,16 @@
 # Needs: pip install numpy scipy pillow pymatting. Run: python cover.py
 # mask.png is the cut-out, made with rembg (birefnet-portrait) on this computer.
-# Add "color" to make cover-color.webp here instead, with the photo's own colors kept.
+# Keeps the photo's own colors. Add "bw" to make cover-bw.webp here instead, in black and white.
 # STR is how strong the dots show, CELL is how big they are.
-# Cover portrait: cut-out, black and white, a printed-page dot screen, red light on the edges.
+# Cover portrait: cut-out, a printed-page dot screen, red light on the edges.
 import sys,numpy as np
 from PIL import Image
 from scipy import ndimage as nd
 from pymatting import estimate_foreground_ml
 from pathlib import Path
 HERE=Path(__file__).parent;OUT=HERE.parent.parent/'art'/'cover.webp';STR=.28;CELL=6.5
-COLOR='color' in sys.argv[1:]
-if COLOR:OUT=HERE/'cover-color.webp'
+COLOR='bw' not in sys.argv[1:]
+if not COLOR:OUT=HERE/'cover-bw.webp'
 G=nd.gaussian_filter;W=1200
 im=Image.open(HERE.parents[2]/'My art for the website/me/chejholloway.png').convert('RGB').crop((0,0,558,652));im=im.resize((im.width*3,im.height*3),Image.LANCZOS);H=round(im.height*W/im.width)
 c=np.asarray(im.resize((W,H),Image.LANCZOS)).astype(float)/255
