@@ -113,11 +113,7 @@ input[type=range]{accent-color:var(--gold);width:100%;height:32px;margin:0;curso
 input[type=range]:active{cursor:grabbing}
 
 /* data sheet */
-.profile{background:var(--stock);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(36px,7vw,130px);align-items:center}
-.plate{overflow:clip}
-.plate img{width:100%;transition:scale 1.4s var(--ease)}
-.plate:hover img{scale:1.04}
-.still .plate:hover img{scale:1}
+.profile{background:var(--stock);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,7vw,130px);align-items:center}
 .profile h2{font-size:clamp(2.7rem,6.4vw,6.4rem);margin-bottom:.45em}
 dl{margin:0;display:grid}
 dl div{display:grid;grid-template-columns:7.4em minmax(0,1fr);gap:4px 20px;align-items:baseline;padding:.75em 0 .5em;border-bottom:1px solid color-mix(in srgb,currentColor 26%,transparent)}
@@ -127,6 +123,27 @@ dd{margin:0;font:400 clamp(1.12rem,1.5vw,1.4rem)/1.5 var(--text);color:var(--ink
 .js dl dd{clip-path:inset(-20% 0 -20% 0);transition:clip-path 1.5s .15s var(--slow)}
 .js dl .wait dd{clip-path:inset(-20% 100% -20% 0)}
 .still dl dd{clip-path:none!important;transition:none}
+
+/* the word cloud: a plain centered paragraph of words until the script floats them */
+.cloud{order:-1;container-type:inline-size;min-width:0}
+.cloud h3{font-size:clamp(2rem,3.2vw,3.2rem)}
+.cloud figcaption{margin:0 0 clamp(20px,2.4vw,36px)}
+.cloud figcaption p{margin-top:.6em}
+.sky{position:relative;display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:0 .8em;padding-bottom:5.6em}
+.skill{display:contents}
+.word{position:relative;font:400 max(1.1rem,calc(var(--s)*1cqi))/1.08 var(--display);font-optical-sizing:none;font-variation-settings:"opsz" 18;letter-spacing:-.02em;white-space:nowrap;cursor:pointer;user-select:none;-webkit-user-select:none;padding:.04em .08em .1em}
+.word input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:inherit}
+.word:hover{color:var(--cardinal)}
+.word:has(:checked){color:var(--cardinal);text-decoration:underline;text-decoration-thickness:.05em;text-underline-offset:.12em}
+.dark .word:hover,.dark .word:has(:checked){color:var(--gold)}
+.word.gone{color:var(--soft);text-decoration:line-through;text-decoration-thickness:.06em}
+.note{position:absolute;left:0;right:0;bottom:0;min-height:4.4em;max-width:none;text-align:center;visibility:hidden;font:italic 400 clamp(1.15rem,1.4vw,1.35rem)/1.45 var(--text);text-wrap:balance}
+.skill:has(:checked) .note{visibility:visible}
+.sky.afloat{display:block;padding:0}
+.afloat .note{bottom:22px}
+.afloat .word{position:absolute;left:0;top:0;cursor:grab;touch-action:pan-y}
+.afloat .word.held{cursor:grabbing;z-index:2}
+/* end cloud */
 
 /* four ways */
 .ways{background:var(--deep);color:#fff;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(36px,6vw,110px);align-items:center}
@@ -291,6 +308,7 @@ figcaption{font:400 1rem/1.5 var(--cap);margin-top:16px}
   .cover::after{height:58%;background:linear-gradient(transparent,#1a0404 62%)}
   .cols{columns:1}.cols p+p{margin-top:1.2em}
   dl div{grid-template-columns:minmax(0,1fr)}
+  .cloud{order:0}
   .scrub{width:100%;grid-template-columns:minmax(0,1fr) auto}
   .line{--year:4.8rem}
   .track,#rider{left:2.4rem}

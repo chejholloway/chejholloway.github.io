@@ -11,7 +11,7 @@ all('h2:not(.sr)').forEach(function(h){
   var i=0;h.classList.add('wait');
   h.innerHTML=h.textContent.trim().split(/\s+/).map(function(w){return '<span class="w" style="--i:'+(i++)+'"><span>'+w+'</span></span>'}).join(' ');
 });
-all('.cols,.floor,.copy>p,.copy>.row,.copy>h3,.data dl div,.plate,.ways-stage,.tabs,.quote,.menu li,.bubhead .btn,.arthead p,.plates li,#paper,.hello p,.bleed figcaption').forEach(function(e){e.classList.add('up','wait')});
+all('.cols,.floor,.copy>p,.copy>.row,.copy>h3,.data dl div,.cloud figcaption,.ways-stage,.tabs,.quote,.menu li,.bubhead .btn,.arthead p,.plates li,#paper,.hello p,.bleed figcaption').forEach(function(e){e.classList.add('up','wait')});
 $('hello').classList.add('wait');
 var seen=new IntersectionObserver(function(es){
   var n=0;es.forEach(function(e){if(!e.isIntersecting)return;seen.unobserve(e.target);
@@ -63,7 +63,7 @@ document.addEventListener('keydown',function(e){
 
 /* ---------- switches ---------- */
 var mBtn=$('motion'),lBtn=$('lights');
-function setStill(v){still=v;root.classList.toggle('still',v);mBtn.setAttribute('aria-pressed',v);if(v){stop();if(K){show(1);range.value=100}}wake();fizzOn()}
+function setStill(v){still=v;root.classList.toggle('still',v);mBtn.setAttribute('aria-pressed',v);if(v){stop();if(K){show(1);range.value=100}}wake();fizzOn();cloudOn()}
 function lights(off){root.classList.toggle('dark',off);lBtn.setAttribute('aria-pressed',off);try{localStorage.setItem('lights',off?'off':'on')}catch(e){}}
 lBtn.setAttribute('aria-pressed',root.classList.contains('dark'));
 lBtn.addEventListener('click',function(){var off=!root.classList.contains('dark');if(still||!document.startViewTransition)lights(off);else document.startViewTransition(function(){lights(off)})});
@@ -216,6 +216,78 @@ $('throw').addEventListener('click',function(){
 });
 rest();
 
+/* ---------- word cloud: every word has a home and a spring. Hold one and the rest get out of its way ---------- */
+var sky=$('sky'),cloud=[],CW=0,CH=0,craf=0,cvis=false,ct=0,rough=0,held=null;
+cloud=all('.word',sky).map(function(el,i){return{el:el,pick:el.querySelector('input'),x:0,y:0,vx:0,vy:0,p:i*2.4,born:false}});
+/* biggest first, each one as close to the middle as it fits */
+function arrange(){
+  var done=[],lo=0,hi=0;
+  cloud.slice().sort(function(a,b){return b.w*b.h-a.w*a.h||Math.random()-.5}).forEach(function(w){
+    var a=Math.random()*6.283,r=0,x,y;
+    for(var i=0;i<4000;i++){
+      x=Math.cos(a)*r*1.25;y=Math.sin(a)*r;a+=.33;r+=.32;
+      if(Math.abs(x)+w.w/2>CW/2-6)continue;
+      if(!done.some(function(d){return Math.abs(d.x-x)<(d.w+w.w)/2+13&&Math.abs(d.y-y)<(d.h+w.h)/2+3}))break;
+    }
+    done.push({it:w,x:x,y:y,w:w.w,h:w.h});lo=Math.min(lo,y-w.h/2);hi=Math.max(hi,y+w.h/2);
+  });
+  return{spots:done,h:hi-lo,mid:(hi+lo)/2};
+}
+function pack(fresh){
+  sky.classList.add('afloat');CW=sky.clientWidth;
+  cloud.forEach(function(w){w.w=w.el.offsetWidth;w.h=w.el.offsetHeight});
+  /* a shake looks for a new arrangement that fits the same space, and keeps the old one if there isn't one */
+  var best=null;for(var i=0;i<(fresh?14:60);i++){var t=arrange();if(fresh?!best||t.h<best.h:t.h+12<=CH){best=t;if(!fresh)break}}
+  if(!best)return;
+  if(fresh){CH=best.h+36;sky.style.height=CH+Math.max.apply(null,all('.note',sky).map(function(n){return n.offsetHeight}))+22+'px'}
+  best.spots.forEach(function(s){s.it.hx=CW/2+s.x;s.it.hy=CH/2+s.y-best.mid});
+  cloud.forEach(function(w){if(!w.born){w.born=true;w.x=CW/2;w.y=CH/2}if(still||fresh&&cvis){w.x=w.hx;w.y=w.hy;w.vx=w.vy=0}});
+  paint();
+}
+function paint(){cloud.forEach(function(w){w.el.style.transform='translate('+(w.x-w.w/2)+'px,'+(w.y-w.h/2)+'px)'})}
+function float(n){
+  var dt=Math.min((n-(ct||n))/1000,.032);ct=n;rough=Math.max(0,rough-dt);if(held)rough=1.1;
+  cloud.forEach(function(w){
+    if(w===held)return;
+    /* a word you're pointing at or tabbed to holds still */
+    var calm=w.over||w.pick===document.activeElement?0:1,tx=w.hx+Math.sin(n/1700+w.p)*4*calm,ty=w.hy+Math.cos(n/2100+w.p*1.7)*3*calm,k=rough>.5?14:46;
+    w.vx=(w.vx+(tx-w.x)*k*dt)*Math.exp(-dt*(rough>.5?2.2:7));w.vy=(w.vy+(ty-w.y)*k*dt)*Math.exp(-dt*(rough>.5?2.2:7));
+    w.x+=w.vx*dt;w.y+=w.vy*dt;
+    if(rough){var a=w.w/2,b=w.h/2;if(w.x<a||w.x>CW-a){w.x=clamp(w.x,a,CW-a);w.vx*=-.7}if(w.y<b||w.y>CH-b){w.y=clamp(w.y,b,CH-b);w.vy*=-.7}}
+  });
+  if(rough>.5)for(var i=0;i<cloud.length;i++)for(var j=i+1;j<cloud.length;j++){
+    var A=cloud[i],B=cloud[j],dx=B.x-A.x,dy=B.y-A.y,ox=(A.w+B.w)/2-Math.abs(dx),oy=(A.h+B.h)/2-6-Math.abs(dy);
+    if(ox<=0||oy<=0)continue;
+    var side=ox<oy,s=(side?dx:dy)<0?-1:1,o=(side?ox:oy)*s,ka=A===held?0:B===held?1:.5,q=side?'x':'y',v='v'+q;
+    A[q]-=o*ka;B[q]+=o*(1-ka);A[v]-=o*ka*9;B[v]+=o*(1-ka)*9;
+  }
+  paint();if(cvis&&!still)craf=requestAnimationFrame(float);
+}
+function cloudOn(){
+  cancelAnimationFrame(craf);ct=0;if(!CW)return;
+  if(still){held=null;cloud.forEach(function(w){w.x=w.hx;w.y=w.hy;w.vx=w.vy=0;w.el.classList.remove('held')});paint();return}
+  if(cvis)craf=requestAnimationFrame(float);
+}
+new IntersectionObserver(function(e){cvis=e[0].isIntersecting;cloudOn()},{threshold:.15}).observe(sky);
+cloud.forEach(function(w){
+  var from=null;
+  w.el.addEventListener('pointerenter',function(){w.over=true});w.el.addEventListener('pointerleave',function(){w.over=false});
+  w.el.addEventListener('pointerdown',function(e){if(still||e.button)return;from={x:e.clientX-w.x,y:e.clientY-w.y,sx:e.clientX,sy:e.clientY,t:e.timeStamp}});
+  w.el.addEventListener('pointermove',function(e){
+    if(!from)return;
+    if(held!==w){if(Math.hypot(e.clientX-from.sx,e.clientY-from.sy)<6)return;held=w;w.el.setPointerCapture(e.pointerId);w.el.classList.add('held');w.pick.checked=true}
+    var x=clamp(e.clientX-from.x,w.w/2,CW-w.w/2),y=clamp(e.clientY-from.y,w.h/2,CH-w.h/2),dt=Math.max(e.timeStamp-from.t,4)/1000;from.t=e.timeStamp;
+    w.vx=lerp(w.vx,(x-w.x)/dt,.5);w.vy=lerp(w.vy,(y-w.y)/dt,.5);w.x=x;w.y=y;
+  });
+  function let_go(e){if(held===w){held=null;w.el.classList.remove('held');if(e.timeStamp-from.t>90)w.vx=w.vy=0;w.vx=clamp(w.vx,-1500,1500);w.vy=clamp(w.vy,-1500,1500)}from=null}
+  ['pointerup','pointercancel'].forEach(function(t){w.el.addEventListener(t,let_go)});
+  w.el.addEventListener('dragstart',function(e){e.preventDefault()});
+});
+$('shake').addEventListener('click',function(){
+  pack(false);if(still)return;
+  rough=1.3;cloud.forEach(function(w){var a=Math.random()*6.283,f=350+Math.random()*650;w.vx+=Math.cos(a)*f;w.vy+=Math.sin(a)*f});
+});
+
 /* ---------- champagne ---------- */
 var fz=$('fizz'),fx=fz.getContext('2d'),B=[],pops=[],W=0,H=0,fraf=0,vis=false,surge=0,ft=0,hint=null,words=[];
 function size(){var r=Math.min(devicePixelRatio||1,2);W=fz.offsetWidth;H=fz.offsetHeight;fz.width=W*r;fz.height=H*r;fx.setTransform(r,0,0,r,0,0);
@@ -324,7 +396,7 @@ all('a[href^="#"]:not(.skip)').forEach(function(a){a.addEventListener('click',fu
 /* ---------- cues ---------- */
 function cue(el,fn,th){new IntersectionObserver(function(es,o){if(es[0].isIntersecting){o.disconnect();fn()}},{threshold:th}).observe(el)}
 var lastW=0;
-function layout(){map();G.y=scrollY;render();if(innerWidth!==lastW){lastW=innerWidth;measure();if(!playing)show(range.value/100);size();var b=all('.tabs [aria-selected=true]')[0];mark.style.transform='translateY('+(b.offsetTop+b.offsetHeight/2)+'px)'}}
+function layout(){map();G.y=scrollY;render();if(innerWidth!==lastW){lastW=innerWidth;measure();if(!playing)show(range.value/100);size();pack(true);var b=all('.tabs [aria-selected=true]')[0];mark.style.transform='translateY('+(b.offsetTop+b.offsetHeight/2)+'px)'}}
 document.fonts.ready.then(function(){
   setStill(still);layout();if(!still){show(0);range.value=0}
   new ResizeObserver(layout).observe(document.body);addEventListener('resize',layout);
