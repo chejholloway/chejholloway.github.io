@@ -216,6 +216,44 @@ $('throw').addEventListener('click',function(){
 });
 rest();
 
+/* ---------- pepper popper: a pepper catches fire, burns from the bottom up and grows back ---------- */
+function rnd(a,z){return a+Math.random()*(z-a)}
+function burn(b,cls,frames,o){var e=document.createElement('i');e.className=cls;b.append(e);o.fill='both';e.animate(frames,o).onfinish=function(){e.remove()}}
+all('#peppers button').forEach(function(b,hot){
+  var img=b.querySelector('img'),busy=false;
+  b.addEventListener('click',function(){
+    if(busy)return;busy=true;
+    if(still){img.style.opacity=.25;setTimeout(function(){img.style.opacity='';busy=false},900);return}
+    var s=b.offsetWidth,n,heat=.62+hot*.22,many=22+hot*8;/* mild to hottest, left to right */
+    /* the flames climb with the burning edge */
+    for(n=0;n<many;n++){
+      var k=n/many,x=rnd(-.36,.36)*s*(1-k*.4),y=s*(.42-k*.55),up=rnd(.28,.6)*s*heat,z=rnd(.8,1.5)*heat;
+      burn(b,'flame',[
+        {transform:'translate('+x+'px,'+y+'px) scale('+z*.25+')',opacity:0},
+        {transform:'translate('+(x+rnd(-.05,.05)*s)+'px,'+(y-up*.35)+'px) scale('+z+')',opacity:1,offset:.3},
+        {transform:'translate('+(x+rnd(-.12,.12)*s)+'px,'+(y-up)+'px) scale('+z*.15+','+z*.5+')',opacity:0}
+      ],{duration:rnd(520,820),delay:k*640,easing:'ease-out'});
+    }
+    for(n=0;n<6+hot*6;n++){
+      var ex=rnd(-.3,.3)*s,ey=rnd(-.3,.3)*s;
+      burn(b,'ember',[
+        {transform:'translate('+ex+'px,'+ey+'px)',opacity:0},{opacity:1,offset:.15},
+        {transform:'translate('+(ex+rnd(-.35,.35)*s)+'px,'+(ey-rnd(.5,1.1)*s)+'px) scale(.2)',opacity:0}
+      ],{duration:rnd(800,1500),delay:rnd(150,700),easing:'cubic-bezier(.2,.6,.4,1)'});
+    }
+    var whole='inset(-10% -10% -10% -10%)';
+    img.animate([
+      {filter:'brightness(1) sepia(0)',clipPath:whole,transform:'none'},
+      {filter:'brightness(1.5) sepia(0)',clipPath:'inset(-10% -10% -2% -10%)',transform:'scale(1.06)',offset:.06},
+      {filter:'brightness(.35) sepia(1)',clipPath:'inset(-10% -10% 45% -10%)',transform:'scale(1.02)',offset:.2},
+      {filter:'brightness(.05) sepia(1)',clipPath:'inset(-10% -10% 106% -10%)',transform:'none',offset:.33},
+      {filter:'brightness(1) sepia(0)',clipPath:whole,transform:'scale(0)',offset:.34},
+      {transform:'scale(0)',offset:.66,easing:'cubic-bezier(.3,1.6,.5,1)'},
+      {filter:'brightness(1) sepia(0)',clipPath:whole,transform:'none'}
+    ],{duration:2400}).onfinish=function(){busy=false};
+  });
+});
+
 /* ---------- word cloud: every word has a home and a spring. Hold one and the rest get out of its way ---------- */
 var sky=$('sky'),cloud=[],CW=0,CH=0,craf=0,cvis=false,ct=0,rough=0,held=null;
 cloud=all('.word',sky).map(function(el,i){return{el:el,pick:el.querySelector('input'),x:0,y:0,vx:0,vy:0,p:i*2.4,born:false}});

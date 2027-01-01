@@ -229,6 +229,21 @@ dd{margin:0;font:400 clamp(1.12rem,1.5vw,1.4rem)/1.5 var(--text);color:var(--ink
 .still .tray{transition:none}
 .verdict{font-style:italic;min-height:3.3em}
 
+/* pepper popper */
+.pop{background:linear-gradient(165deg,#4d0c06,#8f1a0c 55%,#b8430f);color:#fff;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(36px,6vw,110px);align-items:center}
+.pop h2{color:#ffd23f}
+.pop .btn{padding:17px 28px;border-color:#ffd23f;animation:none}
+.pop .btn::before{background:#ffd23f}
+.pop .small{font:400 1rem/1.5 var(--cap)}
+.peppers{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(4px,1vw,18px)}
+.peppers button{position:relative;width:30%;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation;transition:rotate .6s var(--ease)}
+.peppers button:hover{rotate:-6deg}
+.peppers img{width:100%;filter:drop-shadow(0 10px 10px rgba(30,4,0,.45));user-select:none}
+.peppers i{position:absolute;left:50%;top:50%;pointer-events:none;mix-blend-mode:screen}
+.flame{width:46%;height:69%;margin:-50% 0 0 -23%;transform-origin:50% 90%;background:url(art/flame.svg) center/100% 100%}
+.ember{width:7px;height:7px;margin:-3px;border-radius:50%;background:#ffe08a;box-shadow:0 0 8px 2px #ff7a12}
+.still .peppers button{transition:none;rotate:none}
+
 /* champagne */
 .bubbling{background:var(--black);color:#fff}
 #fizz{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
@@ -297,7 +312,7 @@ figcaption{font:400 1rem/1.5 var(--cap);margin-top:16px}
 
 @media(max-width:860px){
   .bubhead{flex-direction:column;align-items:flex-start}
-  .profile,.intro,.ways,.floor,.kanpai-sec,.guard,.menu li,.arthead,.easel{grid-template-columns:minmax(0,1fr)}
+  .profile,.intro,.ways,.floor,.kanpai-sec,.guard,.pop,.menu li,.arthead,.easel{grid-template-columns:minmax(0,1fr)}
   nav{gap:0 20px;padding-top:12px}
   #lights{margin-left:0}
   .cover{--m:min(23vw,30svh)}

@@ -41,6 +41,7 @@
       <p class="job">Principal Frontend Engineer</p>
       <a href="#ways">Four ways to press a button</a>
       <a href="#kanpai">Break a sake cup. It comes back better</a>
+      <a href="#pepper-popper">Pop a pepper. Then go play the game</a>
     </div>
     <div>
       <a href="#bubbling">Two books, a comic strip and a paper, still bubbling</a>
@@ -89,7 +90,7 @@
       <div class="skill"><label class="word" style="--s:6"><input type="radio" name="skill" aria-describedby="note5">Node.js</label><p class="note" id="note5">Nokia, 2014. trapster.com ran on it.</p></div>
       <div class="skill"><label class="word" style="--s:10.2"><input type="radio" name="skill" aria-describedby="note6">CSS</label><p class="note" id="note6">TurboTax, 2014. I made the deductions guide fit any screen.</p></div>
       <div class="skill"><label class="word" style="--s:10.2"><input type="radio" name="skill" aria-describedby="note7">Angular</label><p class="note" id="note7">I'm an expert, and Pluralsight's test agrees. I've led two big upgrades: 8 to 12, and 9 to 13.</p></div>
-      <div class="skill"><label class="word" style="--s:6"><input type="radio" name="skill" aria-describedby="note8">Testing</label><p class="note" id="note8">Nike, 2016. tatami-a11y alone has 814 tests.</p></div>
+      <div class="skill"><label class="word" style="--s:6"><input type="radio" name="skill" aria-describedby="note8">Testing</label><p class="note" id="note8">Nike, 2016. tatami-a11y alone has 832 tests.</p></div>
       <div class="skill"><label class="word" style="--s:6"><input type="radio" name="skill" aria-describedby="note9">Vue</label><p class="note" id="note9">OmBm Studios, 2023. Later I moved a whole app from 2 to 3.</p></div>
       <div class="skill"><label class="word" style="--s:10.2"><input type="radio" name="skill" aria-describedby="note10">Next.js</label><p class="note" id="note10">OmBm Studios, 2023. React came along too.</p></div>
       <div class="skill"><label class="word" style="--s:4.4"><input type="radio" name="skill" aria-describedby="note11">AWS</label><p class="note" id="note11">Nokia, 2014. Five years later I went to work there.</p></div>
@@ -133,7 +134,7 @@
   <img class="mat" src="art/tatami.webp" width="640" height="353" loading="lazy" alt="The tatami-a11y logo: a straw mat with a small smiling face.">
   <div class="cols">
     <p class="drop">My open source accessibility library. The tabs on the last page run on it, and so do these mats. They're five jobs that usually get rebuilt for every component.</p>
-    <p>It has 16 components, 814 automated tests and no runtime dependencies. Everything zips down to 15.2 KB. Automated checks are clean. Manual screen reader testing isn't finished yet.</p>
+    <p>It has 16 components, 832 automated tests and no runtime dependencies. Everything zips down to 15.2 KB. Automated checks are clean. Manual screen reader testing isn't finished yet.</p>
   </div>
   </div>
   <div class="floor">
@@ -216,6 +217,22 @@
   </svg>
 </section>
 
+<section class="pop" id="pepper-popper" aria-labelledby="pp-h">
+  <div class="copy">
+    <h2 id="pp-h">Pepper Popper</h2>
+    <p>A game I made. Touch the peppers that match and they pop. There's no timer, and you can't lose.</p>
+    <div class="row"><a class="btn" href="https://pepper-popper.onrender.com">Play Pepper Popper</a></div>
+    <p class="small">It may take a minute to wake up. Then it's good to go.</p>
+  </div>
+  <div class="peppers needs-js" id="peppers" role="group" aria-label="Peppers to pop">
+    <button type="button" aria-label="Pop the jalape&ntilde;o"><img src="art/peppers/jalapeno.webp" width="384" height="384" loading="lazy" alt="" draggable="false"></button>
+    <button type="button" aria-label="Pop the Thai chili"><img src="art/peppers/thai.webp" width="384" height="384" loading="lazy" alt="" draggable="false"></button>
+    <button type="button" aria-label="Pop the habanero"><img src="art/peppers/habanero.webp" width="384" height="384" loading="lazy" alt="" draggable="false"></button>
+    <button type="button" aria-label="Pop the ghost pepper"><img src="art/peppers/ghost.webp" width="384" height="384" loading="lazy" alt="" draggable="false"></button>
+    <button type="button" aria-label="Pop the scorpion pepper"><img src="art/peppers/scorpion.webp" width="384" height="384" loading="lazy" alt="" draggable="false"></button>
+  </div>
+</section>
+
 <section class="bubbling" id="bubbling" aria-labelledby="bb-h">
   <canvas id="fizz" aria-hidden="true"></canvas>
   <div class="bubhead"><h2 id="bb-h">Still bubbling</h2><button type="button" class="btn needs-js" id="cork">Pop the cork</button></div>
@@ -234,7 +251,7 @@
     <div class="track" aria-hidden="true"><i id="fill"></i></div>
     <i id="rider" aria-hidden="true"></i>
     <ol role="list">
-      <li class="r"><span class="yr"><time>2026</time></span><div class="card"><h3>tatami-a11y</h3><p>Built my open source accessibility library. 16 components, 814 automated tests and no runtime dependencies.</p></div></li>
+      <li class="r"><span class="yr"><time>2026</time></span><div class="card"><h3>tatami-a11y</h3><p>Built my open source accessibility library. 16 components, 832 automated tests and no runtime dependencies.</p></div></li>
       <li><span class="yr"><time>2025</time></span><div class="card"><h3>Protegrity</h3><p>Built the front end of a GenAI chat platform, from empty repo to production in under eight weeks.</p></div></li>
       <li class="r"><span class="yr"><time>2025</time></span><div class="card"><h3>RecallMasters</h3><p>Moved every Vue 2 component to Vue 3 with custom codemods. Cut duplicate components by more than 40%.</p></div></li>
       <li><span class="yr"><time>2024</time></span><div class="card"><h3>Home Franchise Concepts</h3><p>Led a site redesign across a network of brands. Tested Astro against React and chose on the numbers.</p></div></li>
